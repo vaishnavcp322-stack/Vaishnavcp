@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Valentine’s Day!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffe6e6;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      color: #ff3366;
+      margin-top: 50px;
+      font-size: 36px;
+      animation: fadeIn 2s ease-in forwards;
+      opacity: 0;
+    }
+
+    p {
+      color: #ff6699;
+      font-size: 20px;
+      animation: fadeIn 3s ease-in forwards;
+      opacity: 0;
+    }
+
+    .quote {
+      color: #ff3366;
+      font-size: 22px;
+      margin-top: 30px;
+      opacity: 0;
+      transition: opacity 2s ease-in;
+    }
+
+    .heart {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: #ff3366;
+      transform: rotate(-45deg);
+      animation: float 5s infinite;
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: #ff3366;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -15px; left: 0; }
+    .heart::after { left: 15px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { transform: translateY(-600px) rotate(-45deg); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Happy Valentine’s Day, Arundathi! 💖</h1>
+  <p>You make my heart flutter every single day ❤️</p>
+
+  <!-- Hearts animation -->
+  <div class="heart" style="left:10%; animation-delay:0s;"></div>
+  <div class="heart" style="left:30%; animation-delay:1s;"></div>
+  <div class="heart" style="left:50%; animation-delay:2s;"></div>
+  <div class="heart" style="left:70%; animation-delay:1.5s;"></div>
+  <div class="heart" style="left:90%; animation-delay:0.5s;"></div>
+
+  <!-- Quote placeholder -->
+  <div class="quote" id="quote">
+    "Arundathi, you are my heart, my joy, and my everything. — Vaishnav 💖"
+  </div>
+
+  <script>
+    const hearts = document.querySelectorAll('.heart');
+    const colors = ['#ff3366', '#ff6699', '#ff99cc', '#ffccff', '#ff0000', '#ff66b2'];
+
+    hearts.forEach(heart => {
+      heart.addEventListener('click', () => {
+        // Random color for burst effect
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        heart.style.background = randomColor;
+        heart.style.transform = 'scale(2) rotate(-45deg)';
+        heart.style.opacity = '0';
+        setTimeout(() => {
+          heart.style.transform = 'rotate(-45deg)';
+          heart.style.opacity = '1';
+          heart.style.background = '#ff3366';
+        }, 300);
+      });
+    });
+
+    // Show the quote after 3 seconds
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('quote').style.opacity = '1';
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
